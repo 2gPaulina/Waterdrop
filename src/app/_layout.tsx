@@ -27,7 +27,6 @@ function Navegacion() {
     }
   }, [cargando]);
 
-  // Si aún está resolviendo la sesión de SQLite/Supabase, muestra un cargando en vez de pantalla blanca
   if (cargando) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#fff' }}>

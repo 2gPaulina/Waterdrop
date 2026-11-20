@@ -29,6 +29,7 @@ import {
 import { cerrarSesion } from "@/auth/acciones";
 import NetInfo from '@react-native-community/netinfo';
 
+
 type Errores = {
   descripcion?: string;
   referencia?: string;
@@ -74,17 +75,14 @@ export default function FormularioReporte() {
     }
   };
 
-  // 1) Intentar sincronizar al entrar a la pantalla
   intentarSincronizar();
 
-  // 2) Listener de red: en cuanto el celular detecte internet, sube DE INMEDIATO
   const unsubscribeNetInfo = NetInfo.addEventListener((state) => {
     if (state.isConnected && state.isInternetReachable) {
       intentarSincronizar();
     }
   });
 
-  // 3) Temporizador periódicos cada 15 minutos (900,000 ms) como respaldo
   const MINUTOS_15 = 15 * 60 * 1000;
   const intervaloId = setInterval(intentarSincronizar, MINUTOS_15);
 

@@ -51,7 +51,7 @@ export async function sincronizar(db: SQLiteDatabase) {
 
   for (const r of await pendientes(db)) {
     try {
-      // 1) Foto al bucket, dentro de la carpeta del usuario
+      
       let path = r.fotoPath;
       if (r.fotoUri && !path) {
         const p = `${userId}/${r.id}.jpg`;
@@ -65,7 +65,7 @@ export async function sincronizar(db: SQLiteDatabase) {
         path = p;
       }
 
-      // 2) Ciudadano (el correo vive en la tabla ciudadanos)
+      
       const { error: cErr } = await supabase.from("ciudadanos").upsert(
         r.correoCiudadano
           ? { id: userId, correo_electronico: r.correoCiudadano }
@@ -141,12 +141,10 @@ export async function sincronizar(db: SQLiteDatabase) {
   return { enviados, errores, recibidos: remotos?.length ?? 0 };
 }
 
-// El bucket es público, así que la URL se arma directamente
 export async function urlFotoRemota(path: string) {
   return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 }
 
-/** Borrado remoto "mejor esfuerzo" (si no hay internet, solo se borra local). */
 export async function eliminarRemoto(r: Reporte) {
   try {
     await supabase.from("reportes").delete().eq("id", r.id);
